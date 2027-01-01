@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Body &amp; Weight</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">FIT<span>TRACK.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href='/'>🏠 Dashboard</a>
+            <a href='/steps'>👟 Step Counter</a>
+            <a href='/workouts'>🏋️ Workouts</a>
+            <a href='/exercises'>📖 Exercise Library</a>
+            <a class='active' href='/body'>⚖️ Body &amp; Weight</a>
+            <a href='/history'>📅 History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR FITNESS JOURNEY</p>
+            <span>Small steps. Big progress.</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="date">TRACK YOUR TREND</p>
+                <h1>Body &amp; Weight</h1>
+            </div>
+            <button type="button" class="profile" id="profileButton" title="Profile and goals">
+                <span class="avatar">FT</span>
+                <span class="profile-name">My Profile</span>
+            </button>
+        </header>
+
+        <section class="section stats stats-4">
+            <div class="card tone-weight">
+                <span class="card-icon" aria-hidden="true">⚖️</span>
+                <p>CURRENT WEIGHT</p>
+                <h2><span id="currentWeight">–</span> <small>kg</small></h2>
+                <span class="muted" id="currentNote"></span>
+            </div>
+            <div class="card tone-steps">
+                <span class="card-icon" aria-hidden="true">📉</span>
+                <p>CHANGE</p>
+                <h2><span id="weightChange">–</span> <small>kg</small></h2>
+                <span class="muted" id="changeNote"></span>
+            </div>
+            <div class="card tone-activity">
+                <span class="card-icon" aria-hidden="true">🎯</span>
+                <p>DISTANCE TO GOAL</p>
+                <h2><span id="goalDistance">–</span> <small>kg</small></h2>
+                <span class="muted" id="goalNote"></span>
+            </div>
+            <div class="card tone-sleep">
+                <span class="card-icon" aria-hidden="true">📏</span>
+                <p>BMI</p>
+                <h2><span id="bmi">–</span> <small></small></h2>
+                <span class="muted" id="bmiNote"></span>
+            </div>
+        </section>
+
+        <p class="card notice" id="goalWarning" hidden>Your goal weight is below the healthy range for your height. Please check it with a doctor first.</p>
+
+        <section class="card section">
+            <h2>Weight trend</h2>
+            <div class="weight-chart" id="weightChart"></div>
+        </section>
+
+        <section class="content-grid even">
+            <div class="card">
+                <h2>Log weight</h2>
+                <form id="weightForm" class="form">
+                    <label for="weightKg">Weight (kg)</label>
+                    <input type="number" id="weightKg" min="20" max="400" step="0.1" placeholder="e.g. 68.5" required>
+                    <label for="weightDate">Date</label>
+                    <input type="date" id="weightDate" required>
+                    <div class="form-actions"><button type="submit" class="primary-btn">Save weight</button></div>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Your details</h2>
+                <form id="detailsForm" class="form">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" min="90" max="250" step="0.5" placeholder="e.g. 170">
+                    <label for="goalWeight">Goal weight (kg)</label>
+                    <input type="number" id="goalWeight" min="20" max="400" step="0.1" placeholder="e.g. 65">
+                    <div class="form-actions"><button type="submit" class="primary-btn">Save details</button></div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card after" id="entries">
+            <h2>Entries</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Weight</th><th></th></tr></thead>
+                    <tbody id="weightRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="muted hint after">BMI ranges are for adults aged 20 and over. BMI is a general guide: it does not account for muscle, age or pregnancy, and it is not medical advice.</p>
+
+    </main>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/body.js"></script>
+
+</body>
+</html>

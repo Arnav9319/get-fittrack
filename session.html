@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Workout</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">FIT<span>TRACK.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href='/'>🏠 Dashboard</a>
+            <a href='/steps'>👟 Step Counter</a>
+            <a class='active' href='/workouts'>🏋️ Workouts</a>
+            <a href='/exercises'>📖 Exercise Library</a>
+            <a href='/body'>⚖️ Body &amp; Weight</a>
+            <a href='/history'>📅 History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR FITNESS JOURNEY</p>
+            <span>Small steps. Big progress.</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="date">WORKOUT TIMER</p>
+                <h1>Workout</h1>
+            </div>
+            <button type="button" class="profile" id="profileButton" title="Profile and goals">
+                <span class="avatar">FT</span>
+                <span class="profile-name">My Profile</span>
+            </button>
+        </header>
+
+        <section class="card" id="messageCard" hidden></section>
+
+        <section class="card timer-card" id="timerCard" hidden>
+            <h2 id="sessionTitle"></h2>
+            <p class="muted" id="sessionInfo"></p>
+            <div class="timer" id="timer" role="timer">00:00</div>
+            <progress id="timerBar" value="0" aria-label="Planned time"></progress>
+            <p class="accent" id="timerStatus" role="status"></p>
+            <div class="form-actions">
+                <button type="button" class="primary-btn" id="startPause">Start</button>
+                <button type="button" class="secondary-btn" id="finish">Finish</button>
+            </div>
+
+            <form id="finishForm" class="form" hidden>
+                <label for="minutes">Minutes to save</label>
+                <input type="number" id="minutes" min="1" max="600" required>
+                <div class="form-actions"><button type="submit" class="primary-btn">Save workout</button></div>
+            </form>
+
+            <h3>Rest timer</h3>
+            <p class="rest" id="rest">Choose a rest</p>
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" data-rest="30">30 sec</button>
+                <button type="button" class="secondary-btn" data-rest="60">60 sec</button>
+                <button type="button" class="secondary-btn" data-rest="90">90 sec</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/session.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Exercise Library</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/exercises.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">FIT<span>TRACK.</span></h2>
+
+     <p class="menu-title">MENU</p>
+
+<nav>
+            <a href='/'>🏠 Dashboard</a>
+            <a href='/steps'>👟 Step Counter</a>
+            <a href='/workouts'>🏋️ Workouts</a>
+            <a class='active' href='/exercises'>📖 Exercise Library</a>
+            <a href='/body'>⚖️ Body &amp; Weight</a>
+            <a href='/history'>📅 History</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <p>YOUR FITNESS JOURNEY</p>
+            <span>Small steps. Big progress.</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="date">EXPLORE AND LEARN</p>
+                <h1>Exercise Library</h1>
+            </div>
+
+            <button type="button" class="profile" id="profileButton" title="Profile and goals">
+                <span class="avatar">FT</span>
+                <span class="profile-name">My Profile</span>
+            </button>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="accent">YOUR EXERCISE COLLECTION</p>
+                <h2>Find your next move.</h2>
+                <p>Explore exercises and build your own workout routine.</p>
+            </div>
+            <div class="welcome-icon">✦</div>
+        </section>
+
+        <section class="exercise-tools card">
+
+            <h2>Find Exercises</h2>
+
+            <input
+                type="search"
+                id="exerciseSearch"
+                placeholder="Search exercises..." aria-label="Search exercises"
+            >
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="All">All</button>
+                <button class="filter-btn" data-category="Chest">Chest</button>
+                <button class="filter-btn" data-category="Legs">Legs</button>
+                <button class="filter-btn" data-category="Core">Core</button>
+                <button class="filter-btn" data-category="Arms">Arms</button>
+                <button class="filter-btn" data-category="Back">Back</button>
+                <button class="filter-btn" data-category="Cardio">Cardio</button>
+                <button class="filter-btn" data-category="Flexibility">Flexibility</button>
+            </div>
+
+        </section>
+
+        <section class="exercise-section">
+            <div class="exercise-heading">
+                <h2>Explore Exercises</h2>
+                <span id="exerciseCount"></span>
+            </div>
+
+            <div id="exerciseGrid" class="exercise-grid"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/exercises.js"></script>
+
+</body>
+</html>

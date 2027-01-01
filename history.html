@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | History</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">FIT<span>TRACK.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href='/'>🏠 Dashboard</a>
+            <a href='/steps'>👟 Step Counter</a>
+            <a href='/workouts'>🏋️ Workouts</a>
+            <a href='/exercises'>📖 Exercise Library</a>
+            <a href='/body'>⚖️ Body &amp; Weight</a>
+            <a class='active' href='/history'>📅 History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR FITNESS JOURNEY</p>
+            <span>Small steps. Big progress.</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="date">LAST 30 DAYS</p>
+                <h1>History</h1>
+            </div>
+            <button type="button" class="profile" id="profileButton" title="Profile and goals">
+                <span class="avatar">FT</span>
+                <span class="profile-name">My Profile</span>
+            </button>
+        </header>
+
+        <section class="card section">
+            <h2>Correct a day</h2>
+            <p class="muted hint">Forgot to log something? Choose the day and fill it in. Workout minutes are added separately.</p>
+            <form id="historyForm" class="form">
+                <label for="historyDate">Date</label>
+                <input type="date" id="historyDate" required>
+                <div class="form-row">
+                    <div>
+                        <label for="day-steps">Steps</label>
+                        <input type="number" id="day-steps" min="0" max="100000" step="1" required>
+                    </div>
+                    <div>
+                        <label for="day-activity">Extra activity (min)</label>
+                        <input type="number" id="day-activity" min="0" max="1440" step="1" required>
+                    </div>
+                    <div>
+                        <label for="day-water">Water (ml)</label>
+                        <input type="number" id="day-water" min="0" max="20000" step="1" required>
+                    </div>
+                    <div>
+                        <label for="day-sleep">Sleep (hrs)</label>
+                        <input type="number" id="day-sleep" min="0" max="24" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-actions"><button type="submit" class="primary-btn">Save day</button></div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Daily log</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Day</th><th>Steps</th><th>Active min</th><th>Water ml</th><th>Sleep hrs</th><th>Workouts</th><th></th></tr>
+                        <tr class="averages"><td>Average of logged days</td><td id="average-steps"></td><td id="average-activity"></td><td id="average-water"></td><td id="average-sleep"></td><td><span id="average-workouts"></span> total</td><td></td></tr>
+                    </thead>
+                    <tbody id="historyRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/history.js"></script>
+
+</body>
+</html>
